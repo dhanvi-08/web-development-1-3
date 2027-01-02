@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blush Beauty Parlour</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #fff5fa;
+            color: #4b2455;
+        }
+
+        /* Navigation */
+        header {
+            background: linear-gradient(90deg, #e8a5ce, #b58bd8);
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: white;
+            font-size: 28px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #6c267e;
+        }
+
+        /* Home */
+        .home {
+            height: 480px;
+            background:
+            linear-gradient(rgba(80,20,80,.35), rgba(80,20,80,.35)),
+            url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1400')
+            center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .home h1 {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .home p {
+            font-size: 19px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #e88bbd;
+            color: white;
+            padding: 13px 28px;
+            border-radius: 25px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background: #873d9e;
+        }
+
+        /* Common sections */
+        section {
+            padding: 60px 8%;
+            text-align: center;
+        }
+
+        .heading {
+            font-size: 34px;
+            color: #a34b91;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            margin-bottom: 35px;
+            color: #805d85;
+        }
+
+        /* Services */
+        .services {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .service-card {
+            background: white;
+            width: 230px;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 5px 18px #d9b5d9;
+            transition: .3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .service-card h3 {
+            color: #a34b91;
+            margin: 15px 0 10px;
+        }
+
+        /* Gallery */
+        .gallery {
+            background: #fce8f4;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: .3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.04);
+        }
+
+        /* Appointment */
+        .appointment {
+            background: linear-gradient(135deg, #f5d1e8, #e2c9f5);
+        }
+
+        .appointment form {
+            background: white;
+            max-width: 550px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px #cda9d5;
+        }
+
+        .appointment input,
+        .appointment select,
+        .appointment textarea {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid #d8a7d4;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .appointment button {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: #713b80;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media(max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 5px;
+                display: inline-block;
+            }
+
+            .home h1 {
+                font-size: 34px;
+            }
+
+            .gallery-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 450px) {
+            .gallery-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <h2> Blush Beauty</h2>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#appointment">Appointment</a>
+        </nav>
+    </header>
+ 
+    <!-- Home -->
+    <div class="home" id="home">
+        <div>
+            <h1>Feel Beautiful, Be Confident</h1>
+            <p>Discover your beauty with our professional beauty treatments.</p>
+            <a href="#appointment" class="btn">Book Appointment</a>
+        </div>
+    </div>
+
+    <!-- Services -->
+    <section id="services">
+        <h2 class="heading">Our Beauty Services</h2>
+        <p class="subtitle">Professional care to make you look and feel amazing.</p>
+
+        <div class="services">
+
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=500">
+                <h3>Makeup</h3>
+                <p>Beautiful party and bridal makeup.</p>
+                <p><b>₹1500 onwards</b></p>
+            </div>
+
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=500">
+                <h3>Facial</h3>
+                <p>Relaxing facial and glowing skin treatments.</p>
+                <p><b>₹800 onwards</b></p>
+            </div>
+
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=500">
+                <h3>Hair Styling</h3>
+                <p>Trendy haircuts and beautiful hairstyles.</p>
+                <p><b>₹500 onwards</b></p>
+            </div>
+
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500">
+                <h3>Nail Art</h3>
+                <p>Creative nail art and nail care.</p>
+                <p><b>₹400 onwards</b></p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery" id="gallery">
+        <h2 class="heading">Our Beauty Gallery</h2>
+        <p class="subtitle">A little inspiration for your next makeover.</p>
+
+        <div class="gallery-container">
+            <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600">
+            <img src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?w=600">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600">
+            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=600">
+            <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=600">
+            <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600">
+        </div>
+    </section>
+
+    <!-- Appointment -->
+    <section class="appointment" id="appointment">
+        <h2 class="heading">Book Your Appointment</h2>
+        <p class="subtitle">Your beauty journey starts here!</p>
+
+        <form onsubmit="alert('Thank you! Your appointment request has been submitted.'); return false;">
+
+            <input type="text" placeholder="Your Full Name" required>
+
+            <input type="email" placeholder="Your Email Address" required>
+
+            <input type="tel" placeholder="Mobile Number" required>
+
+            <select required>
+                <option value="">Select a Service</option>
+                <option>Makeup</option>
+                <option>Facial</option>
+                <option>Hair Styling</option>
+                <option>Nail Art</option>
+            </select>
+
+            <input type="date" required>
+
+            <input type="time" required>
+
+            <textarea rows="4" placeholder="Your Message"></textarea>
+
+            <button type="submit" class="btn">
+                Book Now 
+            </button>
+
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h2>Blush Beauty Parlour</h2>
+        <p>Address: Bhavnagar, Gujarat</p>
+        <p>Contact: +91 98765 43210</p>
+        <p>© 2026 Blush Beauty. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

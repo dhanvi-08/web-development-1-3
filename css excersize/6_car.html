@@ -1,0 +1,693 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Motors - Car Showroom</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #eeeae4;
+    color: #302c28;
+}
+
+/* NAVBAR */
+
+header {
+    background: #302c28;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #d0ae82;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #d0ae82;
+}
+
+/* HERO */
+
+.hero {
+    height: 550px;
+    background:
+    linear-gradient(#0008,#0008),
+    url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1600");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background: #a88760;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #70563d;
+}
+
+/* COMMON */
+
+section {
+    padding: 75px 7%;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.heading h2 {
+    font-size: 36px;
+    color: #594735;
+    margin-bottom: 12px;
+}
+
+.heading p {
+    color: #777;
+}
+
+/* CAR MODELS */
+
+.car-container {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 22px;
+}
+
+.car-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px #0002;
+    transition: .3s;
+    border: 3px solid transparent;
+}
+
+.car-card:hover {
+    transform: translateY(-8px);
+    border-color: #a88760;
+}
+
+.car-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.car-info {
+    padding: 20px;
+    text-align: center;
+}
+
+.car-info h3 {
+    margin-bottom: 10px;
+}
+
+.car-info p {
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.car-info a {
+    display: block;
+    padding: 10px;
+    background: #49423a;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+/* SERVICES */
+
+.services {
+    background: #383430;
+}
+
+.services .heading h2 {
+    color: #d0ae82;
+}
+
+.services .heading p {
+    color: #ddd;
+}
+
+.service-container {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+}
+
+.service-box {
+    text-align: center;
+    background: #514a42;
+    color: white;
+    padding: 35px 20px;
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.service-box:hover {
+    background: #74604a;
+    transform: translateY(-6px);
+}
+
+.service-box .icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.service-box h3 {
+    color: #e0bd91;
+    margin-bottom: 12px;
+}
+
+/* GALLERY */
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.gallery-container img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: .4s;
+}
+
+.gallery-container img:hover {
+    transform: scale(1.04);
+}
+
+/* REVIEWS */
+
+.reviews {
+    background: #ded7cd;
+}
+
+.review-container {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.review {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    line-height: 1.7;
+}
+
+.stars {
+    color: #b58a4f;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.review h3 {
+    margin-top: 15px;
+}
+
+/* BOOKING */
+
+.booking {
+    background: #383430;
+}
+
+.booking .heading h2 {
+    color: #d0ae82;
+}
+
+.booking .heading p {
+    color: #ddd;
+}
+
+.form-box {
+    max-width: 750px;
+    margin: auto;
+    background: #f8f6f2;
+    padding: 35px;
+    border-radius: 12px;
+}
+
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 100%;
+    font-size: 15px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+form button {
+    grid-column: 1 / -1;
+    font-size: 16px;
+}
+
+/* REBOOKING */
+
+.rebooking {
+    background: #e2dcd2;
+}
+
+.rebook-box {
+    max-width: 650px;
+    background: white;
+    padding: 35px;
+    margin: auto;
+    border-radius: 12px;
+}
+
+.rebook-box h3 {
+    margin-bottom: 20px;
+}
+
+.rebook-box label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: bold;
+}
+
+.rebook-box button {
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #302c28;
+    color: white;
+    text-align: center;
+    padding: 35px;
+    line-height: 2;
+}
+
+footer span {
+    color: #d0ae82;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+    .car-container,
+    .service-container {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .gallery-container {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    .car-container,
+    .service-container,
+    .gallery-container,
+    .review-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    .full, form button {
+        grid-column: auto;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+    <div class="logo">ELITE MOTORS</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#cars">Cars</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#booking">Booking</a>
+        <a href="#rebooking">Rebooking</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+    <div class="hero-content">
+        <h1>Drive Your Dreams.</h1>
+        <p>
+            Discover luxury, elegance and outstanding performance.
+            Find your perfect dream car with Elite Motors.
+        </p>
+        <a href="#cars" class="btn">Explore Cars</a>
+    </div>
+</div>
+
+<!-- CARS -->
+
+<section id="cars">
+
+    <div class="heading">
+        <h2>Our Premium Cars</h2>
+        <p>Choose your favourite luxury car.</p>
+    </div>
+
+    <div class="car-container">
+
+        <div class="car-card">
+            <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=700">
+            <div class="car-info">
+                <h3>BMW X5</h3>
+                <p>Luxury SUV</p>
+                <a href="#booking">Select Car</a>
+            </div>
+        </div>
+
+        <div class="car-card">
+            <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=700">
+            <div class="car-info">
+                <h3>Mercedes-Benz</h3>
+                <p>Luxury Sedan</p>
+                <a href="#booking">Select Car</a>
+            </div>
+        </div>
+
+        <div class="car-card">
+            <img src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=700">
+            <div class="car-info">
+                <h3>Audi R8</h3>
+                <p>Sports Car</p>
+                <a href="#booking">Select Car</a>
+            </div>
+        </div>
+
+        <div class="car-card">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700">
+            <div class="car-info">
+                <h3>Porsche 911</h3>
+                <p>Premium Sports Car</p>
+                <a href="#booking">Select Car</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+
+    <div class="heading">
+        <h2>Our Services</h2>
+        <p>Everything you need for your dream car.</p>
+    </div>
+
+    <div class="service-container">
+
+        <div class="service-box">
+            <div class="icon">🚘</div>
+            <h3>New Car Sales</h3>
+            <p>Explore our premium collection of luxury cars.</p>
+        </div>
+
+        <div class="service-box">
+            <div class="icon">🔧</div>
+            <h3>Car Servicing</h3>
+            <p>Professional maintenance and repair services.</p>
+        </div>
+
+        <div class="service-box">
+            <div class="icon">💳</div>
+            <h3>Car Finance</h3>
+            <p>Flexible financing options for customers.</p>
+        </div>
+
+        <div class="service-box">
+            <div class="icon">🛡️</div>
+            <h3>Car Insurance</h3>
+            <p>Reliable insurance assistance and protection.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+    <div class="heading">
+        <h2>Our Gallery</h2>
+        <p>Explore our beautiful collection.</p>
+    </div>
+
+    <div class="gallery-container">
+        <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=700">
+        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=700">
+        <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=700">
+        <img src="https://images.unsplash.com/photo-1493238792000-8113da705763?w=700">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700">
+        <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=700">
+    </div>
+
+</section>
+
+<!-- REVIEWS -->
+
+<section class="reviews" id="reviews">
+
+    <div class="heading">
+        <h2>Customer Reviews</h2>
+        <p>Our customers are our priority.</p>
+    </div>
+
+    <div class="review-container">
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>Excellent showroom and wonderful staff.
+            The entire car-buying experience was amazing.</p>
+            <h3>Rahul Sharma</h3>
+        </div>
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>Beautiful cars, great customer service and
+            a very comfortable buying experience.</p>
+            <h3>Priya Patel</h3>
+        </div>
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>Professional service and an amazing collection
+            of luxury vehicles. Highly recommended.</p>
+            <h3>Arjun Mehta</h3>
+        </div>
+
+    </div>
+</section>
+
+<!-- BOOKING -->
+
+<section class="booking" id="booking">
+
+    <div class="heading">
+        <h2>Online Test Drive Booking</h2>
+        <p>Book your appointment today.</p>
+    </div>
+
+    <div class="form-box">
+
+        <form>
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" placeholder="Enter phone number"
+                pattern="[0-9]{10}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Select Car</label>
+                <select required>
+                    <option value="">Choose Model</option>
+                    <option>BMW X5</option>
+                    <option>Mercedes-Benz</option>
+                    <option>Audi R8</option>
+                    <option>Porsche 911</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Booking Date</label>
+                <input type="date" required>
+            </div>
+
+            <div class="form-group">
+                <label>Booking Time</label>
+                <input type="time" required>
+            </div>
+
+            <div class="form-group full">
+                <label>Message</label>
+                <textarea rows="4" placeholder="Write your message"></textarea>
+            </div>
+
+            <button type="submit" class="btn">Book Now</button>
+
+        </form>
+
+    </div>
+</section>
+
+<!-- REBOOKING -->
+
+<section class="rebooking" id="rebooking">
+
+    <div class="heading">
+        <h2>Rebook Your Appointment</h2>
+        <p>Need to change your appointment schedule?</p>
+    </div>
+
+    <div class="rebook-box">
+
+        <h3>Appointment Rescheduling</h3>
+
+        <form>
+
+            <label>Booking ID</label>
+            <input type="text" placeholder="Enter Booking ID" required>
+
+            <label>Registered Phone Number</label>
+            <input type="tel" placeholder="Enter phone number"
+            pattern="[0-9]{10}" required>
+
+            <label>New Date</label>
+            <input type="date" required>
+
+            <label>New Time</label>
+            <input type="time" required>
+
+            <button type="submit" class="btn">Request Rebooking</button>
+
+        </form>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <h2>ELITE <span>MOTORS</span></h2>
+    <p>Your Dream Car. Our Commitment.</p>
+    <p>Bhavnagar, Gujarat, India</p>
+    <p>© 2026 Elite Motors | All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>ShopZone - Products</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f3f0;
+}
+
+header {
+    background: #242424;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    font-size: 32px;
+}
+
+header p {
+    margin-top: 8px;
+    color: #ddd;
+}
+
+.container {
+    width: 90%;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 12px #0002;
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px #0003;
+}
+
+.discount {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #e63946;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    z-index: 1;
+}
+
+.card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.card:hover img {
+    transform: scale(1.1);
+}
+
+.image-box {
+    overflow: hidden;
+}
+
+.details {
+    padding: 18px;
+    text-align: center;
+}
+
+.details h2 {
+    font-size: 20px;
+    color: #333;
+}
+
+.price {
+    margin: 12px 0;
+    font-size: 21px;
+    color: #198754;
+    font-weight: bold;
+}
+
+.old-price {
+    color: #888;
+    text-decoration: line-through;
+    font-size: 15px;
+    margin-left: 8px;
+}
+
+button {
+    background: #242424;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #d49b50;
+    color: black;
+}
+
+@media(max-width: 800px) {
+    .container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 500px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>SHOPZONE</h1>
+    <p>Discover Your Favourite Products</p>
+</header>
+
+<div class="container">
+
+    <!-- Product 1 -->
+    <div class="card">
+        <span class="discount">30% OFF</span>
+        <div class="image-box">
+            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600" alt="Handbag">
+        </div>
+        <div class="details">
+            <h2>Designer Handbag</h2>
+            <div class="price">
+                ₹1,399 <span class="old-price">₹1,999</span>
+            </div>
+            <button>Buy Now</button>
+        </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="card">
+        <span class="discount">20% OFF</span>
+        <div class="image-box">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="Shoes">
+        </div>
+        <div class="details">
+            <h2>Sports Shoes</h2>
+            <div class="price">
+                ₹2,399 <span class="old-price">₹2,999</span>
+            </div>
+            <button>Buy Now</button>
+        </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="card">
+        <span class="discount">25% OFF</span>
+        <div class="image-box">
+            <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600" alt="Watch">
+        </div>
+        <div class="details">
+            <h2>Luxury Watch</h2>
+            <div class="price">
+                ₹3,749 <span class="old-price">₹4,999</span>
+            </div>
+            <button>Buy Now</button>
+        </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="card">
+        <span class="discount">40% OFF</span>
+        <div class="image-box">
+            <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=600" alt="Perfume">
+        </div>
+        <div class="details">
+            <h2>Premium Perfume</h2>
+            <div class="price">
+                ₹899 <span class="old-price">₹1,499</span>
+            </div>
+            <button>Buy Now</button>
+        </div>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="card">
+        <span class="discount">15% OFF</span>
+        <div class="image-box">
+            <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600" alt="Sunglasses">
+        </div>
+        <div class="details">
+            <h2>Stylish Sunglasses</h2>
+            <div class="price">
+                ₹849 <span class="old-price">₹999</span>
+            </div>
+            <button>Buy Now</button>
+        </div>
+    </div>
+
+    <!-- Product 6 -->
+    <div class="card">
+        <span class="discount">35% OFF</span>
+        <div class="image-box">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" alt="Headphones">
+        </div>
+        <div class="details">
+            <h2>Wireless Headphones</h2>
+            <div class="price">
+                ₹1,949 <span class="old-price">₹2,999</span>
+            </div>
+            <button>Buy Now</button>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

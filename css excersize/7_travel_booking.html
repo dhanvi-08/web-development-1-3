@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TravelGo - Travel Booking</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f8fa;
+        }
+
+        /* Navigation */
+
+        header {
+            background: #123c4a;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 12px;
+            font-size: 16px;
+        }
+
+        nav a:hover {
+            color: #ffbd59;
+        }
+
+        /* Hero Section */
+
+        .hero {
+            min-height: 450px;
+            background:
+            linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+            url("https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1600");
+
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 30px;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        /* Search Box */
+
+        .search-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            width: 90%;
+            max-width: 900px;
+        }
+
+        .search-box input {
+            flex: 1;
+            min-width: 150px;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        .search-box button {
+            background: #ff9f1c;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .search-box button:hover {
+            background: #e88a00;
+        }
+
+        /* Common Section */
+
+        .section {
+            padding: 60px 7%;
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 32px;
+            color: #123c4a;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 35px;
+        }
+
+        /* Destination Cards */
+
+        .destination-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,.1);
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-content h3 {
+            color: #123c4a;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .card-content p {
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            color: #e88a00;
+            font-weight: bold;
+            font-size: 19px;
+        }
+
+        .book-btn {
+            display: inline-block;
+            background: #123c4a;
+            color: white;
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+
+        .book-btn:hover {
+            background: #ff9f1c;
+        }
+
+        /* Why Choose Us */
+
+        .features {
+            background: #eaf3f5;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            text-align: center;
+        }
+
+        .feature {
+            padding: 25px;
+        }
+
+        .feature h3 {
+            color: #123c4a;
+            margin: 12px 0;
+        }
+
+        .feature p {
+            color: #666;
+        }
+
+        /* Footer */
+
+        footer {
+            background: #123c4a;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        footer p {
+            margin: 8px;
+        }
+
+        /* Responsive Design */
+
+        @media(max-width: 850px) {
+            .destination-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav {
+                text-align: center;
+                line-height: 2.5;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .destination-container,
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box input,
+            .search-box button {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header>
+        <div class="logo">✈ TravelGo</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#destinations">Destinations</a>
+            <a href="#packages">Packages</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+
+    <section class="hero" id="home">
+
+        <h1>Explore The World With Us</h1>
+
+        <p>Discover beautiful destinations and create unforgettable memories.</p>
+
+        <!-- Search Section -->
+
+        <div class="search-box">
+
+            <input type="text" placeholder="Where do you want to go?">
+
+            <input type="date">
+
+            <input type="number" placeholder="Guests">
+
+            <button type="button">Search</button>
+
+        </div>
+
+    </section>
+
+    <!-- Destinations -->
+
+    <section class="section" id="destinations">
+
+        <h2>Popular Destinations</h2>
+
+        <p class="subtitle">
+            Explore our most loved travel destinations.
+        </p>
+
+        <div class="destination-container">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=600">
+                <div class="card-content">
+                    <h3>Goa, India</h3>
+                    <p>Enjoy beautiful beaches, nightlife and delicious food.</p>
+                    <p class="price">₹8,999 / Person</p>
+                    <a href="#contact" class="book-btn">Book Now</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600">
+                <div class="card-content">
+                    <h3>Manali, India</h3>
+                    <p>Experience mountains, snow and beautiful nature.</p>
+                    <p class="price">₹12,999 / Person</p>
+                    <a href="#contact" class="book-btn">Book Now</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=600">
+                <div class="card-content">
+                    <h3>Venice, Italy</h3>
+                    <p>Explore romantic canals and historic architecture.</p>
+                    <p class="price">₹65,999 / Person</p>
+                    <a href="#contact" class="book-btn">Book Now</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?w=600">
+                <div class="card-content">
+                    <h3>Bali, Indonesia</h3>
+                    <p>Discover tropical beaches and peaceful temples.</p>
+                    <p class="price">₹35,999 / Person</p>
+                    <a href="#contact" class="book-btn">Book Now</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1518684079-3c830dcef090?w=600">
+                <div class="card-content">
+                    <h3>Dubai, UAE</h3>
+                    <p>Enjoy luxury shopping and amazing skyscrapers.</p>
+                    <p class="price">₹45,999 / Person</p>
+                    <a href="#contact" class="book-btn">Book Now</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=600">
+                <div class="card-content">
+                    <h3>Agra, India</h3>
+                    <p>Visit the beautiful Taj Mahal and historic places.</p>
+                    <p class="price">₹6,999 / Person</p>
+                    <a href="#contact" class="book-btn">Book Now</a>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Packages -->
+
+    <section class="section features" id="packages">
+
+        <div class="feature">
+            <h1>✈️</h1>
+            <h3>Flight Booking</h3>
+            <p>Find convenient flight options for your journey.</p>
+        </div>
+
+        <div class="feature">
+            <h1>🏨</h1>
+            <h3>Hotel Booking</h3>
+            <p>Choose comfortable hotels at affordable prices.</p>
+        </div>
+
+        <div class="feature">
+            <h1>🌍</h1>
+            <h3>Tour Packages</h3>
+            <p>Enjoy memorable trips with exciting packages.</p>
+        </div>
+
+    </section>
+
+    <!-- About -->
+
+    <section class="section" id="about">
+
+        <h2>Why Choose TravelGo?</h2>
+
+        <p class="subtitle">
+            We make your travel experience simple, comfortable and memorable.
+            Explore new places with affordable travel packages and excellent service.
+        </p>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer id="contact">
+
+        <h2>TravelGo</h2>
+
+        <p>Your Journey, Our Responsibility.</p>
+
+        <p>Email: travelgo@example.com</p>
+
+        <p>Phone: +91 98765 43210</p>
+
+        <p>© 2026 TravelGo. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+</html>

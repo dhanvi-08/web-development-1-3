@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saffron & Ember | Modern Dining</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #12100e;
+      color: #f5f2ed;
+      line-height: 1.6;
+    }
+
+    /* 1. NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 6%;
+      background: rgba(18, 16, 14, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #f59e0b;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #e5e0d8;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #f59e0b;
+    }
+
+    .btn-nav {
+      padding: 0.55rem 1.25rem;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #12100e !important;
+      font-weight: 700 !important;
+      border-radius: 8px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-nav:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35);
+    }
+
+    /* 2. HERO SECTION */
+    .hero {
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 6%;
+      background:
+        linear-gradient(to bottom, rgba(18, 16, 14, 0.65), rgba(18, 16, 14, 0.95)),
+        url("https://unsplash.com")
+        center/cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 720px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #f59e0b;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 50px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4.2rem);
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #c9c2b8;
+      margin-bottom: 2rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary,
+    .btn-outline {
+      padding: 0.9rem 2rem;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #12100e;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(245, 158, 11, 0.4);
+    }
+
+    .btn-outline {
+      border: 1px solid #f5f2ed;
+      color: #f5f2ed;
+    }
+
+    .btn-outline:hover {
+      background: #f5f2ed;
+      color: #12100e;
+    }
+
+    /* 3. MENU CARDS */
+    .menu-section {
+      padding: 5rem 6%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: #a89f91;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 2rem;
+    }
+
+    .menu-card {
+      background: #1c1917;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .menu-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .menu-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .card-body {
+      padding: 1.5rem;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+    }
+
+    .card-top h3 {
+      font-size: 1.2rem;
+    }
+
+    .price {
+      font-weight: 800;
+      color: #f59e0b;
+      font-size: 1.1rem;
+    }
+
+    .card-body p {
+      font-size: 0.95rem;
+      color: #b5ada1;
+      margin-bottom: 1.2rem;
+    }
+
+    .order-btn {
+      width: 100%;
+      padding: 0.65rem;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      background: transparent;
+      color: #f59e0b;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .order-btn:hover {
+      background: #f59e0b;
+      color: #12100e;
+    }
+
+    /* 4. FOOTER */
+    .footer {
+      background: #0c0a09;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 4rem 6% 2rem;
+      margin-top: 3rem;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+
+    .footer h4 {
+      color: #f59e0b;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+
+    .footer p,
+    .footer li {
+      color: #a89f91;
+      font-size: 0.95rem;
+      list-style: none;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer a {
+      color: #a89f91;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+
+    .footer a:hover {
+      color: #f59e0b;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      color: #78716c;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        gap: 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="#" class="logo">SAFFRON &amp; EMBER</a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#menu" class="btn-nav">Book Table</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header id="home" class="hero">
+    <div class="hero-content">
+      <span class="hero-tag">Authentic Flavors &bull; Wood-Fired Kitchen</span>
+      <h1>Crafted with Spice, Served with Warmth</h1>
+      <p>Experience seasonal ingredients, slow-simmered gravies, and freshly baked flatbreads prepared over open embers.</p>
+      <div class="hero-buttons">
+        <a href="#menu" class="btn-primary">Explore Menu</a>
+        <a href="#contact" class="btn-outline">Visit Us</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENU CARDS -->
+  <section id="menu" class="menu-section">
+    <div class="section-header">
+      <h2>Signature Dishes</h2>
+      <p>Chef-curated favorites prepared fresh to order</p>
+    </div>
+
+    <div class="menu-grid">
+      <article class="menu-card">
+        <img src="https://unsplash.com" alt="Smoked Paneer Tikka Masala" />
+        <div class="card-body">
+          <div class="card-top">
+            <h3>Smoked Paneer Masala</h3>
+            <span class="price">₹340</span>
+          </div>
+          <p>Char-grilled cottage cheese simmered in a velvety roasted tomato, cashew, and fenugreek gravy.</p>
+          <button class="order-btn">Add to Order</button>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img src="https://unsplash.com" alt="Royal Saffron Biryani" />
+        <div class="card-body">
+          <div class="card-top">
+            <h3>Royal Saffron Biryani</h3>
+            <span class="price">₹420</span>
+          </div>
+          <p>Fragrant aged basmati rice layered with caramelized onions, mint, toasted nuts, and aromatic spices.</p>
+          <button class="order-btn">Add to Order</button>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img src="https://unsplash.com" alt="Wood-Fired Margherita" />
+        <div class="card-body">
+          <div class="card-top">
+            <h3>Ember Margherita Pizza</h3>
+            <span class="price">₹390</span>
+          </div>
+          <p>48-hour fermented sourdough crust topped with San Marzano tomatoes, fresh mozzarella, and sweet basil.</p>
+          <button class="order-btn">Add to Order</button>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img src="https://unsplash.com" alt="Cardamom Lava Cake" />
+        <div class="card-body">
+          <div class="card-top">
+            <h3>Cardamom Lava Cake</h3>
+            <span class="price">₹240</span>
+          </div>
+          <p>Warm dark chocolate fondant infused with green cardamom, served alongside Madagascar vanilla bean gelato.</p>
+          <button class="order-btn">Add to Order</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="footer">
+    <div class="footer-grid">
+      <div>
+        <h4>Saffron &amp; Ember</h4>
+        <p>Bringing contemporary flair to timeless culinary traditions since 2018.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#menu">Signature Menu</a></li>
+          <li><a href="#contact">Private Dining</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Opening Hours</h4>
+        <p>Mon – Fri: 12:00 PM – 11:00 PM</p>
+        <p>Sat – Sun: 11:30 AM – 11:30 PM</p>
+      </div>
+      <div>
+        <h4>Location &amp; Contact</h4>
+        <p>Waghawadi Road, Bhavnagar, Gujarat</p>
+        <p>+91 98765 43210</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2027 Saffron &amp; Ember Restaurant. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
